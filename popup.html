@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Prebid + GPT DevTools</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        width: 320px;
+        font: 13px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
+        color: #e8eaed;
+        background: #1a1d23;
+      }
+      .wrap { padding: 14px 16px 16px; }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .sub { color: #9aa0a6; margin: 0 0 14px; font-size: 12px; }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #252830;
+        margin-bottom: 12px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: #6b7280;
+      }
+      .dot.ok { background: #22c55e; }
+      .dot.warn { background: #f59e0b; }
+      .dot.err { background: #ef4444; }
+      .status-text { flex: 1; }
+      .steps {
+        margin: 0 0 14px;
+        padding-left: 18px;
+        color: #c4c7cc;
+        font-size: 12px;
+      }
+      .steps li { margin-bottom: 4px; }
+      .steps kbd {
+        font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: #2f333d;
+        border: 1px solid #3d424d;
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: #fff;
+      }
+      button:hover { background: #1d4ed8; }
+      button.secondary {
+        margin-top: 8px;
+        background: #2f333d;
+        color: #e8eaed;
+        font-weight: 500;
+      }
+      button.secondary:hover { background: #3d424d; }
+      .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #9aa0a6;
+        text-align: center;
+      }
+      .restricted { color: #fbbf24; font-size: 12px; margin-bottom: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Prebid + GPT</h1>
+      <p class="sub">DevTools panel for Prebid.js + GPT</p>
+
+      <div id="restricted" class="restricted" hidden>
+        This page cannot be monitored (browser internal page).
+      </div>
+
+      <div class="status">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text" class="status-text">Checking…</span>
+      </div>
+
+      <ol class="steps">
+        <li>Click <strong>Activate on this tab</strong> below</li>
+        <li>Press <kbd>F12</kbd> to open DevTools</li>
+        <li>Select the <strong>Prebid + GPT</strong> panel tab</li>
+      </ol>
+
+      <button id="activate-btn" type="button">Activate on this tab</button>
+      <button id="reload-btn" class="secondary" type="button">Reload page to capture from start</button>
+      <p class="hint">Reload after activating if the page loaded before the extension.</p>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

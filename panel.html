@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <span class="brand-mark">▣</span>
+          <span class="brand-name">Prebid<span class="plus">+</span>GPT</span>
+        </div>
+        <nav id="tabs">
+          <button class="tab-btn active" data-tab="overview">Page Overview</button>
+          <button class="tab-btn" data-tab="live">Live Event Console</button>
+          <button class="tab-btn" data-tab="slot">Slot Inspector</button>
+          <button class="tab-btn" data-tab="auction">Auction Inspector</button>
+        </nav>
+        <div class="topbar-actions">
+          <span id="status-dot" class="status-dot" title="Waiting for events"></span>
+          <span id="event-count">0 events</span>
+          <button id="pause-btn" class="chip-btn">Pause</button>
+          <button id="clear-btn" class="chip-btn">Clear</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- 1. Page Overview -->
+        <section id="tab-overview" class="tab-panel active">
+          <div id="overview-root" class="overview-root"></div>
+        </section>
+
+        <!-- 2. Live Event Console -->
+        <section id="tab-live" class="tab-panel">
+          <div class="panel-toolbar">
+            <input id="live-filter" type="text" placeholder="Search events, slots, bidders, auction IDs…" />
+            <select id="live-event-filter">
+              <option value="">All events</option>
+            </select>
+            <select id="live-slot-filter">
+              <option value="">All slots</option>
+            </select>
+            <select id="live-bidder-filter">
+              <option value="">All bidders</option>
+            </select>
+            <label class="chk">
+              <input type="checkbox" id="live-autoscroll" checked />
+              Auto Scroll
+            </label>
+          </div>
+          <div class="live-header">
+            <span>Time</span>
+            <span></span>
+            <span>Event</span>
+            <span>Slot</span>
+            <span>Auction ID</span>
+            <span>SSP</span>
+            <span>Description</span>
+          </div>
+          <div id="live-list" class="event-list"></div>
+        </section>
+
+        <!-- 3. Slot Inspector -->
+        <section id="tab-slot" class="tab-panel">
+          <div class="panel-toolbar">
+            <label class="toolbar-label" for="slot-select">Select Slot</label>
+            <select id="slot-select"><option value="">No slots detected yet…</option></select>
+            <button type="button" id="view-slot-btn" class="chip-btn view-slot-btn" title="Scroll to this slot on the page and show GAM details" disabled>
+              View slot on page
+            </button>
+            <div class="subtabs" id="slot-subtabs">
+              <button class="subtab-btn active" data-subtab="lifecycle">Lifecycle</button>
+              <button class="subtab-btn" data-subtab="analytics">Analytics</button>
+            </div>
+          </div>
+          <div id="slot-lifecycle" class="slot-subpanel active"></div>
+          <div id="slot-analytics" class="slot-subpanel">
+            <div class="panel-toolbar sub-toolbar">
+              <label class="toolbar-label" for="auction-select">Auction</label>
+              <select id="auction-select"><option value="">No auctions for this slot…</option></select>
+            </div>
+            <div id="slot-analytics-body"></div>
+          </div>
+        </section>
+
+        <!-- 4. Auction Inspector (includes Overall Bidder Intelligence) -->
+        <section id="tab-auction" class="tab-panel">
+          <div class="panel-toolbar auction-toolbar">
+            <label class="toolbar-label" for="inspect-auction-select">View</label>
+            <select id="inspect-auction-select">
+              <option value="__overall__">Overall — all auctions</option>
+            </select>
+            <span id="inspect-auction-count" class="hint"></span>
+          </div>
+          <div id="auction-inspector-root" class="auction-inspector-root"></div>
+        </section>
+      </main>
+    </div>
+    <script src="panel.js"></script>
+  </body>
+</html>
